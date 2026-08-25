@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse - Social Media, Chat & Reels Studio</title>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" id="brandHomeBtn">
+        <div class="brand-logo">
+          <i class="ri-gradienter-fill"></i>
+        </div>
+        <span class="brand-name">Pulse</span>
+      </div>
+
+      <div class="nav-search">
+        <i class="ri-search-line search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search creators, hashtags, or posts...">
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme">
+          <i class="ri-moon-line"></i>
+        </button>
+        <button class="nav-icon-btn active" id="navHomeTab" title="Home Feed">
+          <i class="ri-home-5-fill"></i>
+        </button>
+        <button class="nav-icon-btn" id="navReelsTab" title="Reels Video Feed">
+          <i class="ri-movie-2-line"></i>
+        </button>
+        <button class="nav-icon-btn has-badge" id="navChatTab" title="Direct Messages & Calls">
+          <i class="ri-chat-3-line"></i>
+          <span class="badge" id="chatBadgeCount">1</span>
+        </button>
+        <!-- Notifications Dropdown -->
+        <div class="notif-dropdown-wrap">
+          <button class="nav-icon-btn has-badge" id="navNotifBtn" title="Notifications">
+            <i class="ri-notification-3-line"></i>
+            <span class="badge" id="notifBadgeCount">3</span>
+          </button>
+          
+          <div class="notif-dropdown-menu" id="notifDropdownMenu">
+            <div class="notif-header">
+              <h3>Notifications</h3>
+              <button class="mark-read-btn" id="markAllNotifsReadBtn">Mark all as read</button>
+            </div>
+            <div class="notif-filter-tabs" id="notifFilterTabs">
+              <button class="notif-tab active" data-filter="all">All</button>
+              <button class="notif-tab" data-filter="unread">Unread</button>
+              <button class="notif-tab" data-filter="interactions">Likes & Comments</button>
+            </div>
+            <div class="notif-list-container" id="notifListContainer">
+              <!-- Injected via JS from db.js -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="create-dropdown-wrap">
+          <button class="btn btn-primary" id="openCreateDropdownBtn">
+            <i class="ri-add-circle-line"></i>
+            <span>Create</span>
+          </button>
+          <div class="create-menu-dropdown" id="createMenuDropdown">
+            <div class="create-menu-item" id="openPostModalMenu">
+              <i class="ri-image-add-line"></i>
+              <div>
+                <h5>New Post</h5>
+                <p>Share photos & updates</p>
+              </div>
+            </div>
+            <div class="create-menu-item" id="openReelsStudioMenu">
+              <i class="ri-video-add-line"></i>
+              <div>
+                <h5>Create Reel</h5>
+                <p>Edit with filters & music</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-profile">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="avatar avatar-sm user-avatar-img">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Layout -->
+  <div class="main-wrapper">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar-left">
+      <div class="user-card-mini">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="avatar avatar-md user-avatar-img">
+        <div class="user-meta">
+          <h4 id="sidebarUserName">Ayush Tiwari</h4>
+          <p id="sidebarUserHandle">@ayush_dev</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-item active" id="sideTabFeed"><i class="ri-home-5-line"></i> Feed</button>
+        <button class="menu-item" id="sideTabReels"><i class="ri-movie-2-line"></i> Reels & Studio</button>
+        <button class="menu-item" id="sideTabChat"><i class="ri-chat-3-line"></i> Messages & Calls</button>
+        <button class="menu-item" id="sideTabNotif"><i class="ri-notification-3-line"></i> Notifications</button>
+        <button class="menu-item" id="sideTabSaved"><i class="ri-bookmark-line"></i> Saved Posts</button>
+        <button class="menu-item" id="sideTabReset"><i class="ri-restart-line"></i> Reset Demo Data</button>
+      </nav>
+
+      <div class="stats-card">
+        <div class="stat-item">
+          <span class="stat-value" id="statsPostsCount">142</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">48.2k</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">620</span>
+          <span class="stat-label">Following</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Content Views -->
+    <main class="feed-container" id="mainContentContainer">
+      
+      <!-- ================= 1. HOME FEED VIEW ================= -->
+      <div id="viewHomeFeed" class="app-view active-view">
+        <!-- Stories Carousel Wrapper -->
+        <section class="stories-wrapper">
+          <button class="story-nav-btn prev-btn hidden" id="storyPrevBtn" title="Scroll Left">
+            <i class="ri-arrow-left-s-line"></i>
+          </button>
+          <div class="stories-tray" id="storiesTray">
+            <div class="story-item my-story">
+              <div class="story-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="My Story" class="user-avatar-img">
+                <div class="add-story-badge"><i class="ri-add-line"></i></div>
+              </div>
+              <span>Your Story</span>
+            </div>
+            <!-- Stories Injected via JS -->
+          </div>
+          <button class="story-nav-btn next-btn" id="storyNextBtn" title="Scroll Right">
+            <i class="ri-arrow-right-s-line"></i>
+          </button>
+        </section>
+
+        <!-- Quick Post Creator Box -->
+        <section class="create-post-card">
+          <div class="creator-header">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="avatar avatar-sm user-avatar-img">
+            <input type="text" id="quickPostInput" placeholder="What's on your mind, Ayush?">
+          </div>
+          <div class="creator-footer">
+            <div class="creator-tools">
+              <button class="tool-btn" id="photoUploadBtn"><i class="ri-image-2-line"></i> Photo</button>
+              <button class="tool-btn" id="reelUploadBtn"><i class="ri-movie-2-line"></i> Reel</button>
+              <button class="tool-btn"><i class="ri-emotion-happy-line"></i> Feeling</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="quickPostSubmit">Share</button>
+          </div>
+        </section>
+
+        <!-- Posts Feed Stream -->
+        <section class="posts-stream" id="postsStream">
+          <!-- Dynamic Post Cards will render here from db.js -->
+        </section>
+      </div>
+
+      <!-- ================= 2. REELS FEED VIEW ================= -->
+      <div id="viewReels" class="app-view">
+        <div class="reels-view-header">
+          <h2><i class="ri-movie-2-fill"></i> Trending Reels</h2>
+          <button class="btn btn-primary btn-sm" id="openReelStudioFromReels">
+            <i class="ri-video-add-line"></i> Create Reel
+          </button>
+        </div>
+        <div class="reels-feed-stream" id="reelsStream">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- ================= 3. DIRECT MESSAGES / CHAT VIEW ================= -->
+      <div id="viewChat" class="app-view">
+        <div class="chat-main-card">
+          <!-- Chat Conversations Sidebar -->
+          <div class="chat-sidebar">
+            <div class="chat-sidebar-header">
+              <h3>Messages</h3>
+              <button class="chat-icon-btn" title="New Message"><i class="ri-edit-box-line"></i></button>
+            </div>
+            <div class="chat-conversations-list" id="chatConversationsList">
+              <!-- Rendered by JS from db.js -->
+            </div>
+          </div>
+
+          <!-- Active Chat Window -->
+          <div class="chat-active-window" id="chatActiveWindow">
+            <div class="chat-header">
+              <div class="chat-recipient" id="chatRecipientHeader">
+                <div class="chat-avatar-wrap">
+                  <img src="" alt="Avatar" id="chatHeaderAvatar" class="avatar avatar-sm">
+                  <span class="online-indicator"></span>
+                </div>
+                <div>
+                  <h4 id="chatHeaderName">Sarah Jenkins</h4>
+                  <span class="online-text" id="chatHeaderStatus">Active Now</span>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button class="chat-action-btn" id="startVoiceCallBtn" title="Start Voice Call">
+                  <i class="ri-phone-fill"></i>
+                </button>
+                <button class="chat-action-btn" id="startVideoCallBtn" title="Start Video Call">
+                  <i class="ri-vidicon-fill"></i>
+                </button>
+                <button class="chat-action-btn" title="Chat Info">
+                  <i class="ri-information-line"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="chat-messages-container" id="chatMessagesContainer">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Chat Input Footer -->
+            <div class="chat-input-footer">
+              <button class="chat-footer-btn" title="Add Emoji"><i class="ri-emotion-line"></i></button>
+              <button class="chat-footer-btn" title="Attach Image"><i class="ri-image-add-line"></i></button>
+              <input type="text" id="chatMessageInput" placeholder="Write a message...">
+              <button class="chat-footer-btn mic-btn" title="Voice Message"><i class="ri-mic-line"></i></button>
+              <button class="btn btn-primary btn-sm send-msg-btn" id="sendChatMessageBtn">
+                <i class="ri-send-plane-2-fill"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar (Suggestions & Trending) -->
+    <aside class="sidebar-right">
+      <!-- Suggested Users -->
+      <div class="widget-card">
+        <div class="widget-header">
+          <h3>Suggested For You</h3>
+          <a href="#" class="see-all-link">See all</a>
+        </div>
+        <div class="suggestions-list" id="suggestionsList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Trending Hashtags -->
+      <div class="widget-card">
+        <div class="widget-header">
+          <h3>Trending Topics</h3>
+        </div>
+        <div class="trending-list">
+          <div class="trend-item">
+            <span class="trend-category">Technology · Trending</span>
+            <h4>#FullStackDev</h4>
+            <span class="trend-posts">124.5k posts</span>
+          </div>
+          <div class="trend-item">
+            <span class="trend-category">Design · Trending</span>
+            <h4>#UIUXDesign</h4>
+            <span class="trend-posts">88.2k posts</span>
+          </div>
+          <div class="trend-item">
+            <span class="trend-category">Reels · Trending</span>
+            <h4>#CyberpunkVibes</h4>
+            <span class="trend-posts">310.8k posts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="footer-links">
+        <a href="#">About</a> · <a href="#">Help</a> · <a href="#">Privacy</a> · <a href="#">Terms</a>
+        <p>© 2026 Pulse Media Inc. · Persistent DB Enabled</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= MODALS & POPUPS ================= -->
+
+  <!-- 1. CREATE POST MODAL -->
+  <div class="modal-overlay" id="createPostModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Post</h3>
+        <button class="close-modal-btn" id="closeCreateModalBtn"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-user">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="avatar avatar-sm user-avatar-img">
+          <div>
+            <h5>Ayush Tiwari</h5>
+            <span class="public-tag"><i class="ri-earth-line"></i> Public · Auto-Save DB</span>
+          </div>
+        </div>
+        <textarea id="modalPostCaption" placeholder="Write an engaging caption... #vibes"></textarea>
+        <div class="media-preview-area">
+          <div class="media-upload-placeholder">
+            <i class="ri-image-add-line"></i>
+            <p>Paste image URL or choose a preset</p>
+            <input type="text" id="modalImageUrlInput" placeholder="Paste image URL (https://...)">
+            <div class="preset-images-picker">
+              <button type="button" class="preset-img-btn" data-url="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80">Modern 3D</button>
+              <button type="button" class="preset-img-btn" data-url="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80">Beach</button>
+              <button type="button" class="preset-img-btn" data-url="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80">Dev Desk</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelPostBtn">Cancel</button>
+        <button class="btn btn-primary" id="publishPostBtn">Publish Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. REELS STUDIO VIDEO EDITOR MODAL -->
+  <div class="modal-overlay" id="reelsStudioModal">
+    <div class="modal-content modal-reels-studio">
+      <div class="modal-header">
+        <h3><i class="ri-magic-line"></i> Reels Video Studio & Editor</h3>
+        <button class="close-modal-btn" id="closeReelsStudioBtn"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="reels-studio-grid">
+        <!-- Video Live Preview Canvas Container -->
+        <div class="studio-preview-col">
+          <div class="studio-video-container" id="studioVideoContainer">
+            <video id="studioVideoPlayer" loop playsinline autoplay muted src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-screen-close-up-1728-large.mp4"></video>
+            <!-- Draggable / Live Text Overlay Element -->
+            <div class="studio-live-text-overlay" id="studioLiveTextOverlay">Add Text Here ✨</div>
+          </div>
+          <div class="studio-video-source-bar">
+            <label class="btn btn-secondary btn-sm" for="studioVideoFileInput">
+              <i class="ri-upload-2-line"></i> Upload Video File
+            </label>
+            <input type="file" id="studioVideoFileInput" accept="video/*" style="display: none;">
+            
+            <select id="presetVideoSelect" class="studio-select">
+              <option value="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-screen-close-up-1728-large.mp4">Code Stream 💻</option>
+              <option value="https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4">Ocean Waves 🌊</option>
+              <option value="https://assets.mixkit.co/videos/preview/mixkit-city-traffic-at-night-with-light-trails-42861-large.mp4">Cyber Night City 🌃</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Studio Controls & Filters Sidebar -->
+        <div class="studio-controls-col">
+          <!-- 1. Video Filters -->
+          <div class="studio-section">
+            <label class="studio-section-title"><i class="ri-contrast-drop-2-line"></i> Video Filters</label>
+            <div class="filters-swatches" id="filterSwatches">
+              <button class="filter-chip active" data-filter="normal">Normal</button>
+              <button class="filter-chip" data-filter="clarendon">Clarendon</button>
+              <button class="filter-chip" data-filter="vintage">Vintage</button>
+              <button class="filter-chip" data-filter="cyberpunk">Cyberpunk</button>
+              <button class="filter-chip" data-filter="noir">Noir B&W</button>
+            </div>
+          </div>
+
+          <!-- 2. Text Overlay Tool -->
+          <div class="studio-section">
+            <label class="studio-section-title"><i class="ri-text"></i> Text Overlay</label>
+            <input type="text" id="studioTextInput" placeholder="Type text on reel..." value="60 FPS Web Animations 🚀">
+            <div class="text-color-picker">
+              <span class="color-dot active" data-color="#ffffff" style="background:#fff;"></span>
+              <span class="color-dot" data-color="#facc15" style="background:#facc15;"></span>
+              <span class="color-dot" data-color="#f43f5e" style="background:#f43f5e;"></span>
+              <span class="color-dot" data-color="#38bdf8" style="background:#38bdf8;"></span>
+              <span class="color-dot" data-color="#a855f7" style="background:#a855f7;"></span>
+            </div>
+          </div>
+
+          <!-- 3. Music & Audio Track -->
+          <div class="studio-section">
+            <label class="studio-section-title"><i class="ri-music-2-line"></i> Trending Audio Track</label>
+            <select id="studioAudioSelect" class="studio-select">
+              <option value="Chill Lo-Fi Summer · Trending">🎵 Chill Lo-Fi Summer · Trending</option>
+              <option value="Cyber Beat Drop 2026 · Viral">🎵 Cyber Beat Drop 2026 · Viral</option>
+              <option value="Aesthetic Piano Glow · Popular">🎵 Aesthetic Piano Glow · Popular</option>
+              <option value="Original Audio">🎙️ Original Audio</option>
+            </select>
+          </div>
+
+          <!-- 4. Playback Speed -->
+          <div class="studio-section">
+            <label class="studio-section-title"><i class="ri-speed-line"></i> Speed Adjustment</label>
+            <div class="speed-selector" id="speedSelector">
+              <button class="speed-chip" data-speed="0.5">0.5x</button>
+              <button class="speed-chip active" data-speed="1.0">1.0x</button>
+              <button class="speed-chip" data-speed="2.0">2.0x</button>
+            </div>
+          </div>
+
+          <!-- 5. Caption & Publish -->
+          <div class="studio-section">
+            <label class="studio-section-title"><i class="ri-chat-quote-line"></i> Reel Caption</label>
+            <textarea id="studioReelCaption" placeholder="Write a reel caption with #hashtags..."></textarea>
+          </div>
+
+          <button class="btn btn-primary publish-reel-btn" id="publishReelBtn">
+            <i class="ri-movie-fill"></i> Publish Reel to Feed
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. VOICE & VIDEO CALL MODAL (WebRTC Simulation) -->
+  <div class="call-modal-overlay" id="callModalOverlay">
+    <div class="call-container">
+      <!-- Call Header -->
+      <div class="call-top-bar">
+        <div class="call-peer-info">
+          <h4 id="callPeerName">Sarah Jenkins</h4>
+          <span class="call-timer" id="callDurationTimer">Calling...</span>
+        </div>
+        <button class="call-minimize-btn" id="minimizeCallBtn"><i class="ri-subtract-line"></i></button>
+      </div>
+
+      <!-- Video Feed Grid -->
+      <div class="call-video-grid">
+        <!-- Remote Peer View -->
+        <div class="remote-video-frame" id="remoteVideoFrame">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&auto=format&fit=crop&q=80" alt="Remote Peer" id="remoteAvatarImg" class="remote-avatar-img">
+          <div class="calling-pulse-ring"></div>
+        </div>
+
+        <!-- Local Self Camera PiP View -->
+        <div class="local-video-pip" id="localVideoPip">
+          <video id="localWebcamStream" autoplay playsinline muted></video>
+          <div class="camera-off-placeholder" id="cameraOffPlaceholder">
+            <i class="ri-user-smile-line"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call Action Controls -->
+      <div class="call-actions-bar">
+        <button class="call-btn" id="toggleMicBtn" title="Mute/Unmute Mic">
+          <i class="ri-mic-fill"></i>
+        </button>
+        <button class="call-btn" id="toggleCamBtn" title="Turn Camera On/Off">
+          <i class="ri-vidicon-fill"></i>
+        </button>
+        <button class="call-btn end-call-btn" id="hangUpCallBtn" title="End Call">
+          <i class="ri-phone-fill"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
